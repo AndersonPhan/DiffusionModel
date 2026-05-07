@@ -102,7 +102,7 @@ class unetLayer(nn.Module):
     def forward(self, x, embeddings):
         x = self.ResBlock1(x, embeddings)
         if hasattr(self, 'attention_layer'):
-            x = self.attention_layer(x)
+            x = x + self.attention_layer(x)
         x = self.ResBlock2(x, embeddings)
         return self.conv(x), x
     
